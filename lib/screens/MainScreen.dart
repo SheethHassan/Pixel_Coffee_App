@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:simple_coffee_app/Models/coffee.dart';
 import 'package:simple_coffee_app/Models/coffee_shop.dart';
 import 'package:simple_coffee_app/auth/LoginScreen.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -43,7 +44,7 @@ int currentPageIndex = 0;
                   context, MaterialPageRoute(
                     builder:(context) => profile(),));
               },
-               icon: Icon(Icons.person), color:Color.fromRGBO(92, 81, 70, 1) ,)
+               icon: Icon(Icons.person, color:Color.fromRGBO(92, 81, 70, 1)),)
             ), 
         ],
       ),
@@ -104,11 +105,18 @@ int currentPageIndex = 0;
               SizedBox(height: 25.0,),
 
               Expanded(
-                child: ListView.builder(
-                  itemCount: _coffeeShop.coffeeShop.length,
-                  itemBuilder: (context, index) {
-                    return CoffeeCard(coffee: _coffeeShop.coffeeShop[index]);
-                  },))
+                  child: ListView.builder(
+                    itemCount: _coffeeShop.coffeeShop.length ,
+                    itemBuilder: (context, index) {
+                      //get individial coffee
+                      Coffee eachCoffee = _coffeeShop.coffeeShop[index];
+
+
+                      //return the tile for this coffee
+
+                      return CoffeeCard(coffee: eachCoffee);
+                    },),
+                )
         ],
         
       ),

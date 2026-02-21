@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:simple_coffee_app/Models/coffee.dart';
 
 
-class CoffeeShop {
+class CoffeeShop extends ChangeNotifier {
 
 
 //coffee for sale
@@ -36,6 +36,7 @@ List <Coffee> get UserCart => _UserCart;
 //add items to cart
 void addItemtoCart(Coffee coffee){
   _UserCart.add(coffee);
+  notifyListeners();
 
 }
 
@@ -43,6 +44,7 @@ void addItemtoCart(Coffee coffee){
 
 void removeItemfromCart(Coffee coffee){
   _UserCart.remove(coffee);
+  notifyListeners();
 }
 
 }
